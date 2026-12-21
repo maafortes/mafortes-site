@@ -62,7 +62,6 @@
     background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:3px;transition:opacity .25s}
   .title-plate .eyebrow{color:var(--accent);margin-bottom:10px}
   .title-plate h1{display:flex;align-items:center;font-family:var(--sans);font-weight:600;font-size:clamp(52px,9vw,150px);line-height:.9;letter-spacing:-.07em}
-  .title-plate h1 .sun{width:.74em;height:.74em;margin:0 .02em}
   .title-plate .role{margin-top:14px;color:var(--soft)}
   @media (prefers-reduced-motion:reduce){.hero{height:auto}.stage{position:relative;height:92svh}}
 </style>
@@ -71,7 +70,7 @@
     <div class="world" id="world" aria-hidden="true"></div>
     <div class="title-plate" id="titlePlate">
       <div class="eyebrow mono">Portfólio · produção audiovisual</div>
-      <h1 aria-label="Marina Fortes">Marina&nbsp;F<svg class="sun" viewBox="0 0 100 100" aria-hidden="true"><g fill="var(--accent)"><circle cx="50" cy="50" r="30"/><g class="ray"><path d="M50 2 L54 20 L46 20 Z"/></g></g></svg>rtes</h1>
+      <h1 aria-label="Marina Fortes">Marina&nbsp;F<svg class="rec" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50"/></svg>rtes</h1>
       <div class="role mono">Executive Production — Head of Production</div>
     </div>
   </div>
@@ -248,15 +247,15 @@
   .foot .top div{display:flex;gap:18px}
   .foot .top a:hover{color:var(--accent)}
   .word{display:flex;justify-content:center;align-items:center;font-weight:600;font-size:clamp(90px,21vw,360px);letter-spacing:-.07em;line-height:.9;padding:60px 0 70px}
-  .sun{width:.74em;height:.74em;margin:0 .02em;flex:none;animation:spin 24s linear infinite}
-  @keyframes spin{to{transform:rotate(360deg)}}
+  .rec{width:.5em;height:.5em;margin:.17em -.005em 0 .01em;flex:none;fill:var(--accent);animation:rec 1.6s ease-in-out infinite}
+  @keyframes rec{50%{opacity:.3}}
 </style>
 <footer class="foot">
   <div class="top mono">
     <div><a href="#trabalhos">Trabalhos</a><a href="#marcas">Marcas</a></div>
     <div><a href="https://instagram.com/maafortes" target="_blank" rel="noopener">Instagram</a><a href="mailto:marinaafortes@gmail.com">E-mail</a><a href="https://wa.me/5582998373404" target="_blank" rel="noopener">WhatsApp</a></div>
   </div>
-  <div class="word" aria-label="Fortes">F<svg class="sun" viewBox="0 0 100 100" aria-hidden="true"><g fill="var(--accent)"><circle cx="50" cy="50" r="30"/><g class="ray"><path d="M50 2 L54 20 L46 20 Z"/></g></g></svg>rtes</div>
+  <div class="word" aria-label="Fortes">F<svg class="rec" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50"/></svg>rtes</div>
   <div class="bot mono"><span>São Paulo — BR</span><span>Produção executiva &amp; direção de produção</span></div>
 </footer>
 
@@ -546,7 +545,6 @@ fan(false);
 new IntersectionObserver(es=>es.forEach(e=>fan(e.isIntersecting)),{threshold:.4}).observe(st);
 
 /* sol do rodapé: raios */
-document.querySelectorAll('.sun .ray').forEach(ray=>{for(let i=1;i<16;i++){const c=ray.cloneNode(true);c.setAttribute('transform',`rotate(${i*22.5} 50 50)`);ray.parentNode.appendChild(c)}});
 
 /* loop de rolagem */
 let tick=false;
